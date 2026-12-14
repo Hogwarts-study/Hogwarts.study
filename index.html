@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogwarts Study Hall | 魔法學院跨學制學習與成績提升平台</title>
+    <!-- Google SEO & Search Indexing Meta Tags -->
+    <meta name="description" content="Hogwarts Study Hall 結合費曼學習法、主動回憶記憶卡、HKDSE/IB/GPA 跨學制成績計算機與 4 小時專注計時器，幫助學生全面提升真實考試成績。">
+    <meta name="keywords" content="Hogwarts Study Hall, 學習網站, 提升成績, HKDSE 成績計算, IB GPA, 費曼學習法, 主動回憶, 番茄鐘計時器, AI 導師">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#7f1d1d">
+    <!-- Open Graph / Social Share Preview -->
+    <meta property="og:title" content="Hogwarts Study Hall | 魔法學院跨學制學習與成績提升平台">
+    <meta property="og:description" content="結合實證學習科學與魔法學院激勵系統，支援 HKDSE、IB、美國 GPA 與英國學制。">
+    <meta property="og:type" content="website">
+    <!-- Inline Wizard Crest Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237f1d1d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='36'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+    <!-- Google Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Hogwarts Study Hall",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "description": "跨學制學習與成績提升平台，支援 HKDSE、IB、GPA 成績換算、主動回憶記憶卡與深度專注計時。"
+    }
+    </script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel & Crimson Text & Noto Serif TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cinzel"', '"Noto Serif TC"', 'serif'],
+                        body: ['"Crimson Text"', '"Noto Serif TC"', 'serif']
+                    },
+                    colors: {
+                        parchment: {
+                            50: '#fdfaf3',
+                            100: '#f7efd9',
+                            200: '#ede0be',
+                            300: '#dfc996',
+                            800: '#272019',
+                            900: '#1a1510',
+                            950: '#120e0a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Crimson Text', 'Noto Serif TC', serif;
+            background-image: radial-gradient(rgba(180, 140, 70, 0.14) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+        h1, h2, h3, .font-cinzel {
+            font-family: 'Cinzel', 'Noto Serif TC', serif;
+        }
+        /* 3D Flashcard Flip */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(180, 130, 50, 0.4); border-radius: 9999px; }
+    </style>
+</head>
+<body class="bg-parchment-100 text-stone-900 dark:bg-parchment-950 dark:text-parchment-100 min-h-screen pb-20 md:pb-10 transition-colors duration-300">
+
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-40 bg-parchment-50/95 dark:bg-parchment-900/95 backdrop-blur-md border-b border-amber-800/25 shadow-sm">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <!-- Brand & House Badge -->
+            <div class="flex items-center gap-2.5">
+                <div id="house-crest" class="w-10 h-10 rounded-xl bg-red-900 text-amber-300 flex items-center justify-center shadow-md border border-amber-400/40 shrink-0">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-base sm:text-lg font-bold tracking-wide text-amber-950 dark:text-amber-200 leading-tight" data-i18n="appTitle">Hogwarts Study Hall</h1>
+                        <span id="autosave-badge" class="hidden sm:inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-emerald-900/15 text-emerald-800 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-700/25 transition-all">
+                            <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                            <span data-i18n="autoSaved">已自動保存</span>
+                        </span>
+                    </div>
+                    <p id="header-subtitle" class="text-xs text-stone-600 dark:text-parchment-300 truncate max-w-[190px] sm:max-w-xs" data-i18n="appSubtitle">真實學科知識 × 魔法學習殿堂</p>
+                </div>
+            </div>
+
+            <!-- Controls Bar -->
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <!-- Study Profile Button -->
+                <button onclick="openOnboardingModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-900/10 hover:bg-amber-900/20 dark:bg-amber-400/15 dark:hover:bg-amber-400/25 text-amber-950 dark:text-amber-200 border border-amber-800/25 transition">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                    <span id="header-profile-label" data-i18n="profileBtnDefault">學制與目標</span>
+                </button>
+
+                <!-- Language Switcher -->
+                <select id="lang-select" onchange="changeLanguage(this.value)" aria-label="Language" class="px-2 py-1.5 rounded-xl text-xs font-semibold bg-parchment-100 dark:bg-parchment-800 border border-amber-800/25 text-stone-800 dark:text-parchment-100 focus:outline-none">
+                    <option value="zh-TW">繁體中文</option>
+                    <option value="zh-CN">简体中文</option>
+                    <option value="en">English</option>
+                </select>
+
+                <!-- House Selector -->
+                <select id="house-select" onchange="changeHouse(this.value)" aria-label="House" class="hidden sm:block px-2 py-1.5 rounded-xl text-xs font-semibold bg-parchment-100 dark:bg-parchment-800 border border-amber-800/25 text-stone-800 dark:text-parchment-100 focus:outline-none">
+                    <option value="gryffindor">🦁 Gryffindor</option>
+                    <option value="ravenclaw">🦅 Ravenclaw</option>
+                    <option value="slytherin">🐍 Slytherin</option>
+                    <option value="hufflepuff">🦡 Hufflepuff</option>
+                </select>
+
+                <!-- House Points Pill -->
+                <div class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-amber-500/20 dark:bg-amber-400/20 border border-amber-600/30 text-amber-950 dark:text-amber-200 text-xs font-bold">
+                    <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-600 dark:text-amber-300"></i>
+                    <span id="study-xp">120 Pts</span>
+                </div>
+
+                <!-- Sound Toggle -->
+                <button onclick="toggleSound()" title="Sound" class="p-2 rounded-xl bg-parchment-100 dark:bg-parchment-800 border border-amber-800/20 hover:bg-amber-900/10 transition">
+                    <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+
+                <!-- Dark/Light Theme Toggle -->
+                <button onclick="toggleDarkMode()" title="Theme" class="p-2 rounded-xl bg-parchment-100 dark:bg-parchment-800 border border-amber-800/20 hover:bg-amber-900/10 transition">
+                    <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Desktop Navigation Tabs -->
+        <div class="hidden md:flex max-w-7xl mx-auto px-6 pb-2 gap-2">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold bg-amber-900 text-amber-50 shadow-sm transition">
+                <i data-lucide="castle" class="w-4 h-4"></i> <span data-i18n="navHome">大禮堂總覽</span>
+            </button>
+            <button onclick="switchTab('tutor')" id="nav-tutor" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-stone-700 dark:text-parchment-200 hover:bg-amber-900/10 transition">
+                <i data-lucide="wand-2" class="w-4 h-4"></i> <span data-i18n="navTutor">AI 學科導師</span>
+            </button>
+            <button onclick="switchTab('flashcards')" id="nav-flashcards" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-stone-700 dark:text-parchment-200 hover:bg-amber-900/10 transition">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> <span data-i18n="navCards">儲思盆記憶卡</span>
+            </button>
+            <button onclick="switchTab('grades')" id="nav-grades" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-stone-700 dark:text-parchment-200 hover:bg-amber-900/10 transition">
+                <i data-lucide="scroll-text" class="w-4 h-4"></i> <span data-i18n="navGrades">學制成績計算機</span>
+            </button>
+            <button onclick="switchTab('focus')" id="nav-focus" class="nav-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-stone-700 dark:text-parchment-200 hover:bg-amber-900/10 transition">
+                <i data-lucide="hourglass" class="w-4 h-4"></i> <span data-i18n="navFocus">時間轉換器</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-box" class="fixed top-20 right-4 z-50 hidden max-w-sm bg-stone-900 text-amber-100 border border-amber-400/50 px-4 py-3 rounded-2xl shadow-xl text-sm flex items-center gap-2.5">
+        <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+
+        <!-- ==================== TAB 1: DASHBOARD ==================== -->
+        <section id="tab-dashboard" class="tab-section space-y-6">
+            <!-- Personalized Banner -->
+            <div id="house-banner" class="rounded-2xl p-6 bg-gradient-to-r from-red-950 via-red-900 to-amber-900 text-amber-50 shadow-lg border border-amber-400/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-xs uppercase tracking-widest bg-black/25 px-3 py-1 rounded-full text-amber-200 mb-2">
+                        <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                        <span id="banner-profile-summary">HKDSE • 高中 • 數學 / 英文</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl font-bold mb-1" data-i18n="welcomeTitle">歡迎回到霍格華茲自習大禮堂</h2>
+                    <p class="text-sm text-amber-100/90" data-i18n="welcomeDesc">運用費曼學習法、主動回憶與科學時間管理，將每一次複習轉化為真實考場上的高分。</p>
+                </div>
+                <button onclick="openOnboardingModal()" class="shrink-0 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-bold text-sm shadow transition flex items-center gap-2">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                    <span data-i18n="customizeBtn">調整年級、學制與目標</span>
+                </button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-parchment-50 dark:bg-parchment-900 p-4 rounded-2xl border border-amber-800/20 shadow-sm">
+                    <div class="flex items-center justify-between text-stone-500 dark:text-parchment-300 text-xs mb-1">
+                        <span data-i18n="statGradeLabel">目前加權預測等級</span>
+                        <i data-lucide="award" class="w-4 h-4 text-amber-600"></i>
+                    </div>
+                    <div id="dash-grade" class="text-2xl font-bold text-amber-900 dark:text-amber-300">87.4% (5)</div>
+                    <div id="dash-system-tag" class="text-xs text-stone-500 mt-1">HKDSE 評分標準</div>
+                </div>
+
+                <div class="bg-parchment-50 dark:bg-parchment-900 p-4 rounded-2xl border border-amber-800/20 shadow-sm">
+                    <div class="flex items-center justify-between text-stone-500 dark:text-parchment-300 text-xs mb-1">
+                        <span data-i18n="statCardsLabel">已掌握記憶卡</span>
+                        <i data-lucide="layers" class="w-4 h-4 text-emerald-600"></i>
+                    </div>
+                    <div id="dash-mastered" class="text-2xl font-bold text-emerald-800 dark:text-emerald-300">2 / 4</div>
+                    <div class="text-xs text-stone-500 mt-1" data-i18n="statCardsSub">主動回憶強化長期記憶</div>
+                </div>
+
+                <div class="bg-parchment-50 dark:bg-parchment-900 p-4 rounded-2xl border border-amber-800/20 shadow-sm">
+                    <div class="flex items-center justify-between text-stone-500 dark:text-parchment-300 text-xs mb-1">
+                        <span data-i18n="statFocusLabel">完成專注時段</span>
+                        <i data-lucide="hourglass" class="w-4 h-4 text-blue-600"></i>
+                    </div>
+                    <div id="dash-sessions" class="text-2xl font-bold text-blue-900 dark:text-blue-300">3</div>
+                    <div class="text-xs text-stone-500 mt-1" data-i18n="statFocusSub">最高支援 4 小時深度衝刺</div>
+                </div>
+
+                <div class="bg-parchment-50 dark:bg-parchment-900 p-4 rounded-2xl border border-amber-800/20 shadow-sm">
+                    <div class="flex items-center justify-between text-stone-500 dark:text-parchment-300 text-xs mb-1">
+                        <span data-i18n="statTargetLabel">設定目標成績</span>
+                        <i data-lucide="target" class="w-4 h-4 text-purple-600"></i>
+                    </div>
+                    <div id="dash-target-grade" class="text-2xl font-bold text-purple-900 dark:text-purple-300">5** / 90%+</div>
+                    <div id="dash-target-subject" class="text-xs text-stone-500 mt-1 truncate">重點：Mathematics</div>
+                </div>
+            </div>
+
+            <!-- Two Column Layout: Study Checklist & Study Science -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Daily Quests / Tasks -->
+                <div class="lg:col-span-2 bg-parchment-50 dark:bg-parchment-900 p-5 rounded-2xl border border-amber-800/20 shadow-sm">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold flex items-center gap-2">
+                            <i data-lucide="check-square" class="w-5 h-5 text-amber-700 dark:text-amber-400"></i>
+                            <span data-i18n="questTitle">今日魔法學習任務清單</span>
+                        </h3>
+                        <span class="text-xs px-2.5 py-1 rounded-full bg-amber-900/10 dark:bg-amber-400/15 text-amber-900 dark:text-amber-200 font-semibold">+15 Pts / 項</span>
+                    </div>
+
+                    <div class="flex gap-2 mb-4">
+                        <input id="new-task-input" type="text" onkeydown="if(event.key==='Enter') addTask()" data-i18n-placeholder="taskPlaceholder" placeholder="輸入新的讀書計畫或練習題目標..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-white dark:bg-parchment-800 border border-amber-800/25 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600">
+                        <button onclick="addTask()" class="px-4 py-2.5 rounded-xl bg-amber-900 hover:bg-amber-800 text-amber-50 text-sm font-semibold transition shrink-0" data-i18n="addBtn">新增</button>
+                    </div>
+
+                    <ul id="task-list" class="space-y-2.5"></ul>
+                </div>
+
+                <!-- Evidence-Based Study Science -->
+                <div class="bg-parchment-50 dark:bg-parchment-900 p-5 rounded-2xl border border-amber-800/20 shadow-sm space-y-4">
+                    <h3 class="text-lg font-bold flex items-center gap-2">
+                        <i data-lucide="brain" class="w-5 h-5 text-amber-700 dark:text-amber-400"></i>
+                        <span data-i18n="scienceTitle">實證高效提分法則</span>
+                    </h3>
+                    <div class="p-3.5 rounded-xl bg-parchment-100 dark:bg-parchment-800/80 border border-amber-800/15">
+                        <h4 class="font-bold text-sm text-amber-900 dark:text-amber-300 mb-1" data-i18n="sci1Title">1. 費曼技巧 (Feynman Technique)</h4>
+                        <p class="text-xs text-stone-700 dark:text-parchment-300 leading-relaxed" data-i18n="sci1Desc">用最淺白的語言向別人解釋複雜定理；一旦卡住，就代表找到了知識盲點。</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-parchment-100 dark:bg-parchment-800/80 border border-amber-800/15">
+                        <h4 class="font-bold text-sm text-amber-900 dark:text-amber-300 mb-1" data-i18n="sci2Title">2. 主動回憶 (Active Recall)</h4>
+                        <p class="text-xs text-stone-700 dark:text-parchment-300 leading-relaxed" data-i18n="sci2Desc">合上課本自我測驗（使用儲思盆抽認卡），記憶留存率比單純重複劃重點高出 50% 以上。</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-parchment-100 dark:bg-parchment-800/80 border border-amber-800/15">
+                        <h4 class="font-bold text-sm text-amber-900 dark:text-amber-300 mb-1" data-i18n="sci3Title">3. 高權重考試策略 (Exam Triage)</h4>
+                        <p class="text-xs text-stone-700 dark:text-parchment-300 leading-relaxed" data-i18n="sci3Desc">透過成績計算機鎖定佔分最重的考核項目，精準分配衝刺時間以達成目標等級。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: AI STUDY TUTOR ==================== -->
+        <section id="tab-tutor" class="tab-section hidden space-y-4">
+            <div class="bg-parchment-50 dark:bg-parchment-900 p-5 rounded-2xl border border-amber-800/20 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-amber-800/15">
+                    <div>
+                        <h2 class="text-lg font-bold flex items-center gap-2">
+                            <i data-lucide="wand-2" class="w-5 h-5 text-amber-700 dark:text-amber-400"></i>
+                            <span data-i18n="tutorTitle">校長室 AI 學科導師</span>
+                        </h2>
+                        <p id="tutor-context-hint" class="text-xs text-stone-600 dark:text-parchment-300 mt-0.5">已自動套用你的年級、學制與所選語言進行解答</p>
+                    </div>
+                    <!-- Teaching Mode Selector -->
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="setTutorMode('feynman')" id="mode-feynman" class="tutor-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-900 text-amber-50" data-i18n="modeFeynman">費曼白話解析</button>
+                        <button onclick="setTutorMode('step')" id="mode-step" class="tutor-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-parchment-200 dark:bg-parchment-800" data-i18n="modeStep">逐步解題引導</button
